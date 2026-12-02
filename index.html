@@ -23,11 +23,13 @@
   --press:inset 0 3px 6px rgba(42,33,28,.28),inset 0 1px 2px rgba(42,33,28,.2);
   --raise-clay:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.22),0 1px 2px rgba(42,33,28,.25),0 8px 16px -8px rgba(140,58,29,.75);
   --ease:cubic-bezier(.45,0,.55,1);
+  --trk:-.02em;--lh-h:.9;--lh-b:1.1;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,h4{font-family:var(--display);font-weight:var(--hw);font-stretch:var(--dst);line-height:1.04;margin:0;letter-spacing:-.012em}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:var(--lh-b);letter-spacing:var(--trk);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--display);font-weight:var(--hw);font-stretch:var(--dst);line-height:var(--lh-h);margin:0;letter-spacing:var(--trk)}
+code,pre,.code{letter-spacing:0}
 p{margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -42,7 +44,7 @@ section{padding:128px 0;position:relative}
 .ch .n{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;font:600 15px/1 var(--body);background:var(--surf);box-shadow:var(--raise);color:var(--clay)}
 .ink .ch .n{background:var(--ink2);box-shadow:var(--raise-d);color:var(--clayl)}
 .ch h2{font-size:clamp(40px,6.2vw,80px)}
-.lede{font-size:clamp(18px,1.6vw,21px);color:var(--t2);max-width:42em;margin-top:20px}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:var(--lh-b);color:var(--t2);max-width:42em;margin-top:20px}
 .ink .lede{color:var(--mistd)}
 .eyebrow{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--clay)}
 .ink .eyebrow{color:var(--clayl)}
@@ -87,7 +89,7 @@ html.still .cue i:after{animation:none}
 .idea .card h3{font-size:30px;margin:18px 0 10px}
 .idea .art{height:170px;display:grid;place-items:center;border-radius:20px}
 .idea .art svg{height:120px;width:auto}
-.big-quote{font-family:var(--display);font-weight:var(--hw);font-size:clamp(30px,4vw,52px);line-height:1.1;max-width:18em;margin:72px 0 0}
+.big-quote{font-family:var(--display);font-weight:var(--hw);font-size:clamp(30px,4vw,52px);line-height:var(--lh-h);letter-spacing:var(--trk);max-width:18em;margin:72px 0 0}
 .big-quote span{color:var(--clay)}
 
 /* story */
@@ -135,6 +137,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--surf);box-shadow:var(--raise)}
 .which .out{display:flex;flex-direction:column;gap:14px}
 .which .pv{flex:1;min-height:260px;display:grid;place-items:center;padding:20px}
+.which .pv.dk{background:var(--ink3);box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 1px 1px rgba(0,0,0,.4)}
+.which .pv.dk .box{background:var(--ink);box-shadow:var(--raise-d)}
 .which .box{background:var(--surf);box-shadow:var(--raise);border-radius:10px;display:grid;place-items:center;outline:1.5px dashed var(--clayl);outline-offset:3px;transition:width .3s var(--ease),height .3s var(--ease)}
 .which .verdict{font-size:17px}
 .which .verdict b{font-family:var(--display);font-size:22px;display:block;margin-bottom:4px}
@@ -150,7 +154,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 /* construction */
 .cons .well{padding:clamp(20px,4vw,48px)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
-.facts .card b{display:block;font-family:var(--display);font-size:44px;line-height:1;color:var(--clay);margin-bottom:10px}
+.facts .card b{display:block;font-family:var(--display);font-size:44px;line-height:var(--lh-h);color:var(--clay);margin-bottom:10px}
 .mins{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:24px}
 .minrow{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
 .minrow figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -211,7 +215,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 
 /* type */
 .spec{padding:clamp(28px,5vw,64px)}
-.spec .huge{font-family:var(--display);font-weight:var(--hw);font-stretch:var(--dst);font-size:clamp(48px,9vw,132px);line-height:.98;letter-spacing:-.02em}
+.spec .huge{font-family:var(--display);font-weight:var(--hw);font-stretch:var(--dst);font-size:clamp(48px,9vw,132px);line-height:var(--lh-h);letter-spacing:var(--trk)}
 .spec .huge span{color:var(--clay)}
 .scale{display:grid;gap:0;margin-top:24px}
 .scale .row{display:grid;grid-template-columns:150px 120px minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -282,7 +286,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .lab .spec-l{display:flex;gap:8px;flex-wrap:wrap}
 .lab .spec-l span{font:500 12px ui-monospace,Menlo,monospace;padding:5px 9px;border-radius:8px;background:var(--ink3);box-shadow:var(--sink-d);color:var(--mistd)}
 .mspec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
-.mspec .card b{display:block;font-family:var(--display);font-size:32px;color:var(--clayl);margin-bottom:6px}
+.mspec .card b{display:block;font-family:var(--display);font-size:32px;line-height:var(--lh-h);color:var(--clayl);margin-bottom:6px}
 
 /* product */
 .phones{display:flex;gap:clamp(20px,3vw,40px);justify-content:center;flex-wrap:wrap}
@@ -346,7 +350,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .tbar .menu button{border:0;background:transparent;text-align:left;padding:10px 14px;border-radius:14px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;min-height:44px}
 .tbar .menu button:hover{background:rgba(247,242,234,.08)}
 .tbar .menu button[aria-checked=true]{background:rgba(247,242,234,.1);box-shadow:var(--sink-d)}
-.tbar .menu button b{font-size:20px;line-height:1.1;white-space:nowrap}
+.tbar .menu button b{font-size:20px;line-height:var(--lh-h);letter-spacing:var(--trk);white-space:nowrap}
 .tbar .menu button small{font-size:12px;opacity:.7;font-family:var(--body);text-align:right}
 .toastg{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:95;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;font-size:14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
 .toastg.on{opacity:1}
@@ -451,6 +455,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       <div class="card ctrl">
         <div><label for="wW">Width available <output id="wWo"></output></label><input type="range" id="wW" min="40" max="900" value="420"></div>
         <div><label for="wH">Height available <output id="wHo"></output></label><input type="range" id="wH" min="24" max="400" value="140"></div>
+        <div class="swl" style="justify-content:flex-start;gap:16px"><span class="small muted" style="font-weight:600;color:var(--ink)">Background</span><div class="segc" id="wTh" role="radiogroup" aria-label="Preview background"><i class="thumb" aria-hidden="true"></i><button type="button" role="radio" aria-checked="true" data-th="light">Light</button><button type="button" role="radio" aria-checked="false" data-th="dark">Dark</button></div></div>
         <div class="row-c"><span class="small muted">Try</span>
           <button class="btn sm" type="button" data-wh="1200,72">Website header</button>
           <button class="btn sm" type="button" data-wh="1024,1024">App icon</button>
@@ -537,7 +542,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 <section id="type" class="tinted" aria-labelledby="typeT">
   <div class="wrap">
     <div class="ch"><span class="n">09</span><div><span class="eyebrow">Type</span><h2 id="typeT">Warm headlines, clear reading.</h2>
-      <p class="lede">The default pairing is Anek Latin for headlines, from Ek Type in Mumbai, over Hanken Grotesk for reading. Use the type menu in the bottom bar to compare every pairing we considered, serifs included.</p></div></div>
+      <p class="lede">The default pairing is Anek Latin for headlines, from Ek Type in Mumbai, over Hanken Grotesk for reading. Every pairing uses the same settings: tracking at −2%, leading at 90% for headlines and 110% for body text. Use the type menu in the bottom bar to compare them, serifs included.</p></div></div>
     <div class="card spec">
       <div class="huge">Out on your own.<br><span>Never on your own.</span></div>
       <p class="muted" style="margin-top:24px;max-width:38em" id="typeNote"></p>
@@ -655,7 +660,7 @@ let UID=0;
 function th(o){
   let k;
   if(o.t==='dark')k={w:'var(--paper)',r:'var(--clay)',d:'var(--paper)'};
-  else if(o.t==='mono')k={w:o.c,r:o.c,d:o.c,gap:1};
+  else if(o.t==='mono')k={w:o.c,r:o.c,d:o.c};
   else k={w:'var(--ink)',r:'var(--clay)',d:'var(--ink)'};
   return Object.assign(k,o.k||{});
 }
@@ -667,7 +672,7 @@ function logo(o={}){
   const ring=`<path d="${RG}" style="fill:${k.r}"${k.gap?` mask="url(#${id})"`:''}/>`;
   const dotEl=`<circle cx="${dot[0]}" cy="${dot[1]}" r="13.5" style="fill:${k.d}"/>`;
   const sym=o.ringDx?`<g transform="translate(${o.ringDx} 0)">${ring}${dotEl}</g>`:ring+dotEl;
-  return `<svg class="lg ${o.cls||''}" viewBox="0 0 660 ${H}" role="img" aria-label="Outpost${o.endorse?', built and backed by T-Hub':''}">${k.gap?`<defs>${gapMask(id,dot[0],dot[1])}</defs>`:''}<path d="${WD}" style="fill:none;stroke:${k.w}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>${sym}${o.endorse?`<text x="2" y="226" font-size="30" style="fill:${o.ec||k.w};font-family:var(--body);font-weight:500">Built and backed by T-Hub</text>`:''}</svg>`;
+  return `<svg class="lg ${o.cls||''}" viewBox="0 0 660 ${H}" role="img" aria-label="Outpost${o.endorse?', built and backed by T-Hub':''}">${k.gap?`<defs>${gapMask(id,dot[0],dot[1])}</defs>`:''}<path d="${WD}" style="fill:none;stroke:${k.w}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>${sym}${o.endorse?`<text x="659.6" y="226" font-size="30" text-anchor="end" style="fill:${o.ec||k.w};font-family:var(--body);font-weight:500;letter-spacing:-0.02em">Built and backed by T-Hub</text>`:''}</svg>`;
 }
 /* the symbol alone */
 function sym(o={}){
@@ -684,13 +689,13 @@ function prog(p,o={}){
 const progSvg=(p,o={})=>`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="${Math.round(p*100)} percent">${prog(p,o)}</svg>`;
 /* animated builds (stroked ring so it can draw on) */
 function alogo(o={}){const k=th(o);
-  return `<svg class="lg ${o.cls||''}" viewBox="${o.vb||'0 0 660 176'}" overflow="visible" aria-hidden="true"><g style="fill:none;stroke:${k.w}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">${ORDER.map(i=>`<path class="ws" pathLength="1" d="${WS[i]}"/>`).join('')}</g><circle class="rg" pathLength="1" cx="50" cy="82" r="${RR}" transform="rotate(-52 50 82)" style="fill:none;stroke:${k.r}" stroke-width="${BAND}"/>${o.extra||''}<g class="dg"><circle class="dt" cx="71.5" cy="54.5" r="13.5" style="fill:${k.d}"/></g></svg>`}
+  return `<svg class="lg ${o.cls||''}" viewBox="${o.vb||'0 0 660 176'}" overflow="visible" aria-hidden="true"><g style="fill:none;stroke:${k.w}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">${ORDER.map(i=>`<path class="ws" pathLength="1" d="${WS[i]}"/>`).join('')}</g><circle class="rg" pathLength="1" cx="50" cy="82" r="${RR}" transform="rotate(-52 50 82)" style="fill:none;stroke:${k.r}" stroke-width="${BAND}" stroke-linecap="round"/>${o.extra||''}<g class="dg"><circle class="dt" cx="71.5" cy="54.5" r="13.5" style="fill:${k.d}"/></g></svg>`}
 function asym(o={}){const k=th(o);
-  return `<svg class="sy" viewBox="${o.vb||'-12 20 124 124'}" overflow="visible" aria-hidden="true">${o.track?`<circle cx="50" cy="82" r="${RR}" style="fill:none;stroke:${o.track}" stroke-width="${BAND}"/>`:''}<circle class="rg" pathLength="1" cx="50" cy="82" r="${RR}" transform="rotate(-52 50 82)" style="fill:none;stroke:${k.r}" stroke-width="${BAND}"/>${o.extra||''}<g class="dg"><circle class="dt" cx="71.5" cy="54.5" r="13.5" style="fill:${k.d}"/></g></svg>`}
+  return `<svg class="sy" viewBox="${o.vb||'-12 20 124 124'}" overflow="visible" aria-hidden="true">${o.track?`<circle cx="50" cy="82" r="${RR}" style="fill:none;stroke:${o.track}" stroke-width="${BAND}"/>`:''}<circle class="rg" pathLength="1" cx="50" cy="82" r="${RR}" transform="rotate(-52 50 82)" style="fill:none;stroke:${k.r}" stroke-width="${BAND}" stroke-linecap="round"/>${o.extra||''}<g class="dg"><circle class="dt" cx="71.5" cy="54.5" r="13.5" style="fill:${k.d}"/></g></svg>`}
 function place(s,x,y,w){const m=s.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/),h=+(w*m[4]/m[3]).toFixed(2);
   return s.replace(/^<svg[^>]*?viewBox/,`<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="visible" viewBox`)}
 const box=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${body}</svg>`;
-const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" font-size="${s}"${o.a?` text-anchor="${o.a}"`:''} style="fill:${o.f||'var(--paper)'};font-family:${o.b?'var(--body)':'var(--display)'};font-weight:${o.w||(o.b?400:'var(--hw)')}">${txt}</text>`;
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" font-size="${s}"${o.a?` text-anchor="${o.a}"`:''} style="fill:${o.f||'var(--paper)'};font-family:${o.b?'var(--body)':'var(--display)'};font-weight:${o.w||(o.b?400:'var(--hw)')};letter-spacing:-0.02em">${txt}</text>`;
 const SAFE='rgba(230,60,60,.18)';
 const safeR=(x,y,w,h,label,r)=>`<g class="safe">${r?`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${SAFE};stroke:#E63C3C" stroke-width="3" stroke-dasharray="10 8"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${SAFE};stroke:#E63C3C" stroke-width="3" stroke-dasharray="10 8"/>`}${label?`<text x="${r?x:x+16}" y="${r?y+8:y+34}" font-size="22"${r?' text-anchor="middle"':''} style="fill:#fff;font-family:var(--body);font-weight:600">${label}</text>`:''}</g>`;
 const OKI='<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#36702F"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -709,7 +714,7 @@ const SOC={
 const POS={
   p1:()=>box(1240,1754,`<rect width="1240" height="1754" style="fill:var(--ink)"/>${place(sym({t:'dark'}),150,110,940)}${T(88,1240,112,'Out on your own.',{f:'var(--paper)'})}${T(88,1370,112,'Never on your own.',{f:'var(--clayl)'})}${T(92,1460,34,'Mentors, partner credits and grants for founders under 30.',{b:1,f:'var(--mistd)'})}${place(logo({t:'dark',endorse:1,ec:'var(--mistd)'}),90,1540,420)}`),
   p2:()=>box(1240,1754,`<rect width="1240" height="1754" style="fill:var(--paper)"/>${place(logo({t:'light',endorse:1,ec:'var(--t2)'}),90,100,520)}${T(82,560,170,'Founder',{f:'var(--ink)'})}${T(82,730,170,'Day',{f:'var(--ink)'})}${T(90,820,46,'Hyderabad, at T-Hub',{b:1,f:'var(--clay)',w:600})}${T(90,880,36,'Saturday, 12 December 2026, 10:00 to 17:00',{b:1,f:'var(--t2)'})}${[[90,.34,'10:00','Arrive and sign in'],[490,.67,'11:30','Meet your mentor'],[890,1,'15:00','Pitch for a grant']].map(([x,p,t,l])=>place(progSvg(p),x,980,260)+T(x,1310,34,t,{b:1,f:'var(--clay)',w:600})+T(x,1356,32,l,{b:1,f:'var(--ink)'})).join('')}<line x1="90" x2="1150" y1="1460" y2="1460" style="stroke:var(--line)" stroke-width="2"/>${T(90,1560,46,'Free for founders under 30.',{f:'var(--ink)'})}${T(90,1620,34,'Register on the Outpost app.',{b:1,f:'var(--t2)'})}`),
-  badge:()=>box(700,1000,`<rect width="700" height="1000" rx="36" style="fill:var(--paper)"/><rect x="300" y="40" width="100" height="22" rx="11" style="fill:var(--line)"/>${place(logo({t:'light'}),80,120,440)}${T(80,330,30,'Founder Day 2026',{b:1,f:'var(--clay)',w:700})}${T(78,560,96,'Asha',{f:'var(--ink)'})}${T(78,660,96,'Rao',{f:'var(--ink)'})}${T(80,730,32,'Founder, Kisan Kart',{b:1,f:'var(--t2)'})}<path d="M0 820H700V964A36 36 0 0 1 664 1000H36A36 36 0 0 1 0 964Z" style="fill:var(--clay)"/>${T(80,926,44,'Founder',{f:'#FFFFFF'})}${place(sym({t:'mono',c:'#FFFFFF'}),540,850,100)}`)
+  badge:()=>box(700,1000,`<rect width="700" height="1000" rx="36" style="fill:var(--paper)"/><rect x="300" y="40" width="100" height="22" rx="11" style="fill:var(--line)"/>${place(logo({t:'light'}),80,120,440)}${T(80,330,30,'Founder Day 2026',{b:1,f:'var(--clay)',w:700})}${T(78,560,96,'Asha',{f:'var(--ink)'})}${T(78,660,96,'Rao',{f:'var(--ink)'})}${T(80,730,32,'Founder, Kisan Kart',{b:1,f:'var(--t2)'})}<path d="M0 820H700V964A36 36 0 0 1 664 1000H36A36 36 0 0 1 0 964Z" style="fill:var(--ink)"/>${T(80,926,44,'Founder',{f:'var(--paper)'})}${place(sym({t:'dark'}),540,850,100)}`)
 };
 /* every downloadable file */
 const A={
@@ -942,8 +947,8 @@ function renderPrint(){
 function which(){
   const W=+$('#wW').value,H=+$('#wH').value;$('#wWo').textContent=W+' px';$('#wHo').textContent=H+' px';
   const pad=.85,lw=Math.min(W*pad,H*pad*660/176),full=lw>=96;
-  const pv=$('#wPv'),maxW=pv.clientWidth-40||420,maxH=260,s=Math.min(1,maxW/W,maxH/H);
-  const inner=full?`<div style="width:${lw*s}px">${logo({t:'light'})}</div>`:`<div style="width:${Math.min(W,H)*.7*s}px">${sym({t:'light'})}</div>`;
+  const dk=($('#wTh [aria-checked=true]')||{}).dataset?.th==='dark',lt=dk?'dark':'light',pv=$('#wPv');pv.classList.toggle('dk',dk);const maxW=pv.clientWidth-40||420,maxH=260,s=Math.min(1,maxW/W,maxH/H);
+  const inner=full?`<div style="width:${lw*s}px">${logo({t:lt})}</div>`:`<div style="width:${Math.min(W,H)*.7*s}px">${sym({t:lt})}</div>`;
   pv.innerHTML=`<div class="box" style="width:${W*s}px;height:${H*s}px">${inner}</div>`;
   $('#wV').innerHTML=full?`<b>Use the full logo</b>At ${Math.round(lw)} px wide it's clear and legible.${lw>=240&&H>=lw*240/660/pad?' There is room for the endorsed version too.':''}`:`<b>Use the symbol</b>Only ${Math.max(0,Math.round(lw))} px for the full logo, under the 96 px minimum. Show the full logo elsewhere on the same screen.`;
 }
@@ -966,14 +971,14 @@ async function filePNG(a){
     chain.reverse().forEach(e=>{if(e.nodeName==='svg'){const v=(e.getAttribute('viewBox')||'0 0 1 1').split(/\s+/).map(Number),wd=+e.getAttribute('width')||v[2],x=+e.getAttribute('x')||0,y=+e.getAttribute('y')||0,s2=wd/v[2];tx+=sc*(x-v[0]*s2);ty+=sc*(y-v[1]*s2);sc*=s2}
       else if(e.nodeName==='g'){const m=(e.getAttribute('transform')||'').match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/);if(m){tx+=sc*+m[1];ty+=sc*+m[2]}}});
     const st=parseStyle(t.getAttribute('style'));
-    const r={x:tx+sc*+t.getAttribute('x'),y:ty+sc*+t.getAttribute('y'),size:sc*+t.getAttribute('font-size'),anchor:t.getAttribute('text-anchor')||'start',fill:st.fill||'#000',family:st['font-family']||'sans-serif',weight:st['font-weight']||'400',txt:t.textContent};
+    const r={x:tx+sc*+t.getAttribute('x'),y:ty+sc*+t.getAttribute('y'),size:sc*+t.getAttribute('font-size'),anchor:t.getAttribute('text-anchor')||'start',fill:st.fill||'#000',family:st['font-family']||'sans-serif',weight:st['font-weight']||'400',ls:/em$/.test(st['letter-spacing']||'')?parseFloat(st['letter-spacing']):0,txt:t.textContent};
     t.remove();return r});
   const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(root));
   const img=new Image();img.src=url;await img.decode();
   const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
   ctx.drawImage(img,0,0,W,H);
   try{await document.fonts.ready}catch(e){}
-  texts.forEach(t=>{ctx.font=`${t.weight} ${t.size*k}px ${t.family}`;ctx.fillStyle=t.fill;ctx.textAlign=t.anchor==='middle'?'center':t.anchor==='end'?'right':'left';ctx.textBaseline='alphabetic';ctx.fillText(t.txt,t.x*k,t.y*k)});
+  texts.forEach(t=>{ctx.font=`${t.weight} ${t.size*k}px ${t.family}`;if('letterSpacing' in ctx)ctx.letterSpacing=t.ls?(t.ls*t.size*k)+'px':'0px';ctx.fillStyle=t.fill;ctx.textAlign=t.anchor==='middle'?'center':t.anchor==='end'?'right':'left';ctx.textBaseline='alphabetic';ctx.fillText(t.txt,t.x*k,t.y*k)});
   return await new Promise(r=>c.toBlob(r,'image/png'));
 }
 let DLNS=null;
@@ -1032,8 +1037,8 @@ function renderType(){
   const t=tById(cur.type);document.documentElement.dataset.type=t.id;
   $('#typeNote').textContent=`${t.name}: ${t.note}`;
   const hn=t.h.split(',')[0].replace(/'/g,''),bn=t.b.split(',')[0].replace(/'/g,'');
-  $('#scale').innerHTML=[['Display','56 / 60',`font-family:var(--display);font-weight:var(--hw);font-size:clamp(36px,5vw,56px);line-height:1.05`,'Founders, meet your circle.',hn],['Heading 1','40 / 44',`font-family:var(--display);font-weight:var(--hw);font-size:clamp(28px,3.6vw,40px);line-height:1.1`,'Partner credits worth claiming',hn],['Heading 2','28 / 34',`font-family:var(--display);font-weight:var(--hw);font-size:28px;line-height:1.2`,'Book a mentor this week',hn],['Body','17 / 26',`font-size:17px;line-height:1.55`,'Outpost brings mentors, partner credits and grants into one place, so you spend less time searching and more time building.',bn],['Label','14 / 18 · 600',`font-size:14px;font-weight:600`,'Open Thursday · 3 slots left',bn],['Caption','12 / 16',`font-size:12px;color:var(--t2)`,'Built and backed by T-Hub',bn]]
-   .map(r=>`<div class="row"><div><div class="nm">${r[0]}</div><code>${r[4]}</code></div><code>${r[1]}</code><div style="${r[2]}">${r[3]}</div></div>`).join('');
+  $('#scale').innerHTML=[['Display','56 / 50 · −2%',`font-family:var(--display);font-weight:var(--hw);font-size:clamp(36px,5vw,56px)`,'Founders, meet your circle.',hn],['Heading 1','40 / 36 · −2%',`font-family:var(--display);font-weight:var(--hw);font-size:clamp(28px,3.6vw,40px)`,'Partner credits worth claiming',hn],['Heading 2','28 / 25 · −2%',`font-family:var(--display);font-weight:var(--hw);font-size:28px`,'Book a mentor this week',hn],['Body','17 / 19 · −2%',`font-size:17px`,'Outpost brings mentors, partner credits and grants into one place, so you spend less time searching and more time building.',bn],['Label','14 / 15 · −2% · 600',`font-size:14px;font-weight:600`,'Open Thursday · 3 slots left',bn],['Caption','12 / 13 · −2%',`font-size:12px;color:var(--t2)`,'Built and backed by T-Hub',bn]]
+   .map((r,i)=>`<div class="row"><div><div class="nm">${r[0]}</div><code>${r[4]}</code></div><code>${r[1]}</code><div style="${r[2]};letter-spacing:var(--trk);line-height:${i<3?'var(--lh-h)':'var(--lh-b)'}">${r[3]}</div></div>`).join('');
   const tt=$('.tbar .tt');if(tt){tt.querySelector('b').textContent=t.name;tt.querySelector('small').textContent=`${hn} + ${bn}`}
   $$('.tbar [data-typ]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.typ===t.id)));
   persist();
@@ -1159,6 +1164,7 @@ function initNav(){
 renderStatic();renderBar();renderType();
 $('#safeT').addEventListener('change',e=>document.documentElement.style.setProperty('--safe',e.target.checked?'inline':'none'));
 ['#wW','#wH'].forEach(s=>$(s).addEventListener('input',which));
+$('#wTh').addEventListener('click',e=>{if(e.target.closest('[data-th]'))setTimeout(which,0)});
 $$('[data-wh]').forEach(b=>b.addEventListener('click',()=>{const [w,h]=b.dataset.wh.split(',').map(Number);$('#wW').value=Math.min(900,w);$('#wH').value=Math.min(400,h);which()}));
 $('#cpTok').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(TOK):Promise.reject()).then(()=>toast('Tokens copied.')).catch(()=>toast('Select the code to copy it.'))});
 which();initLoops();initStory();initNav();syncMotion();
