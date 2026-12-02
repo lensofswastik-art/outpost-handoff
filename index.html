@@ -13,7 +13,8 @@
 :root{
   --ink:#2A211C;--ink2:#3A2E27;--ink3:#211A16;--paper:#F7F2EA;--surf:#FFFCF7;--line:#E6DDD1;--lined:#4A3D35;
   --t2:#4F443C;--t3:#6E625A;--mistd:#C9BDB1;--chip:#F0E9DF;--tint:#F5F0E8;
-  --clay:#B5502C;--clayp:#8C3A1D;--clayl:#D9805E;--teal:#2E6157;--tealt:#E3EEEB;
+  --clay:#B5502C;--clayp:#8C3A1D;--clayl:#E08C6B;--teal:#2E6157;--tealt:#E3EEEB;
+  --stone:#A89A8E;--tealD:#7FBDAF;--tealsD:#1E3833;--okD:#7CC26E;--warnD:#E3AC4E;--errD:#F28A97;--infoD:#94B5E8;--bstr:#8F8378;--bstrD:#9A897D;
   --ok:#36702F;--warn:#8F5A00;--err:#A3243B;--info:#3C5A86;
   --display:'Anek Latin',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;--hw:600;--dst:100%;
   --raise:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(42,33,28,.10),0 1px 2px rgba(42,33,28,.14),0 8px 18px -10px rgba(42,33,28,.42);
@@ -24,7 +25,13 @@
   --raise-clay:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.22),0 1px 2px rgba(42,33,28,.25),0 8px 16px -8px rgba(140,58,29,.75);
   --ease:cubic-bezier(.45,0,.55,1);
   --trk:-.02em;--lh-h:.9;--lh-b:1.1;
+  /* semantic layer, light values */
+  --c-text:var(--ink);--c-text-2:var(--t2);--c-text-3:var(--t3);--c-brand-text:var(--clay);--c-teal:var(--teal);--c-teal-subtle:var(--tealt);
+  --c-ok:var(--ok);--c-warn:var(--warn);--c-err:var(--err);--c-info:var(--info);--c-focus:var(--clay);--c-sunken:var(--chip);
 }
+/* semantic layer, dark values */
+.ink,.els.dk .well{--c-text:var(--paper);--c-text-2:var(--mistd);--c-text-3:var(--stone);--c-brand-text:var(--clayl);--c-teal:var(--tealD);--c-teal-subtle:var(--tealsD);
+  --c-ok:var(--okD);--c-warn:var(--warnD);--c-err:var(--errD);--c-info:var(--infoD);--c-focus:var(--clayl);--c-sunken:var(--ink3)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:var(--lh-b);letter-spacing:var(--trk);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -33,7 +40,7 @@ code,pre,.code{letter-spacing:0}
 p{margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--clayl);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px}
 .skip:focus{left:12px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
@@ -55,7 +62,7 @@ section{padding:128px 0;position:relative}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.muted{color:var(--t2)}.ink .muted{color:var(--mistd)}
+.muted{color:var(--c-text-2)}
 .small{font-size:14px}
 svg{display:block}
 .lg,.sy{width:100%;height:auto;overflow:visible}
@@ -146,9 +153,13 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 /* symbol elements */
 .els{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .el{display:flex;flex-direction:column;gap:14px}
+.els.dk .well{background:var(--ink3);box-shadow:var(--sink-d);color:var(--paper)}
+.els.dk .tabbar{background:var(--ink2);box-shadow:var(--raise-d)}
+.els.dk .tabbar span{color:var(--mistd)}.els.dk .tabbar span.on{color:var(--paper)}.els.dk .tabbar span.on i{background:var(--clayl)}
 .el .well{height:190px;display:grid;place-items:center;overflow:hidden;position:relative}
 .el h4{font-size:20px}
 .el p{font-size:14px;color:var(--t2)}
+.els.dk .well p{color:var(--c-text-2)}
 .el.w2{grid-column:span 2}
 
 /* construction */
@@ -260,7 +271,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .chipb[aria-pressed=true]{background:#F3DDD2;color:var(--clayp);box-shadow:var(--press)}
 .field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--t2)}
 .field input{border:0;min-height:48px;border-radius:14px;padding:0 16px;font:400 16px var(--body);color:var(--ink);background:var(--tint);box-shadow:var(--sink)}
-.field input:focus{outline:2px solid var(--clayl);outline-offset:2px}
+.field input:focus{outline:2px solid var(--c-focus);outline-offset:2px}
 .mentor{display:flex;gap:14px;align-items:center}
 .mentor .av{width:58px;flex:none}
 .mentor b{display:block;font-size:17px}
@@ -324,6 +335,28 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .craft span{font-size:15px;color:var(--mistd)}
 .craft .hpl{height:clamp(28px,3vw,40px);width:auto;display:block;transition:opacity .2s}
 .craft:hover .hpl{opacity:.8}
+
+/* tokens */
+.audit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.audit .card{display:flex;flex-direction:column;gap:10px}
+.audit .card h4{font-size:20px}
+.audit .ba{display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.audit .ba s{color:var(--err);text-decoration-thickness:1.5px}
+.audit .ba b{color:var(--ok)}
+.audit .sws{display:flex;gap:6px}.audit .sws i{width:28px;height:28px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.layers .card{display:flex;flex-direction:column;gap:10px}.layers .pill{align-self:flex-start}.layers h4{font-size:22px}
+.layers code{font:500 13px ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:10px;background:var(--chip);box-shadow:var(--sink);align-self:flex-start}
+.tktab{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:14px;min-width:860px}
+.tktab th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);font-weight:600;padding:0 14px}
+.tktab .grp td{background:none;box-shadow:none;padding:22px 14px 4px;font:600 13px var(--body);color:var(--clay);text-transform:uppercase;letter-spacing:.06em}
+.tktab td{padding:10px 14px;background:var(--surf);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(42,33,28,.06);vertical-align:middle}
+.tktab td:first-child{border-radius:14px 0 0 14px}.tktab td:last-child{border-radius:0 14px 14px 0}
+.tktab code{font:500 12.5px ui-monospace,Menlo,monospace}
+.tkv{display:flex;align-items:center;gap:10px}
+.tkv .sm{width:64px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tkv .hx{display:grid;gap:2px}.tkv .hx code{color:var(--t2)}
+@media(max-width:860px){.audit,.layers{grid-template-columns:minmax(0,1fr)}}
 
 /* bottom bar */
 .tbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 95%,transparent);color:var(--paper);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(247,242,234,.1)}
@@ -393,7 +426,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
   <a class="tl" href="#cover" id="topLogo" aria-label="Outpost, back to the top"></a>
   <nav class="chap noanim" id="chap" aria-label="Chapters">
     <i class="thumb" aria-hidden="true"></i>
-    <a href="#idea">Idea</a><a href="#story">Story</a><a href="#logo">Logo</a><a href="#symbol">Symbol</a><a href="#build">Build</a><a href="#space">Space</a><a href="#versions">Versions</a><a href="#rules">Rules</a><a href="#color">Color</a><a href="#type">Type</a><a href="#depth">Depth</a><a href="#motion">Motion</a><a href="#product">Product</a><a href="#social">Social</a><a href="#print">Print</a>
+    <a href="#idea">Idea</a><a href="#story">Story</a><a href="#logo">Logo</a><a href="#symbol">Symbol</a><a href="#build">Build</a><a href="#space">Space</a><a href="#versions">Versions</a><a href="#rules">Rules</a><a href="#color">Color</a><a href="#type">Type</a><a href="#depth">Depth</a><a href="#motion">Motion</a><a href="#product">Product</a><a href="#social">Social</a><a href="#print">Print</a><a href="#tokens">Tokens</a>
   </nav>
 </header>
 
@@ -472,6 +505,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
   <div class="wrap">
     <div class="ch"><span class="n">03</span><div><span class="eyebrow">The symbol</span><h2 id="symT">More element than emblem.</h2>
       <p class="lede">The ring and the dot are easy to build with. Use them as working parts of a design: progress that fills the circle, a profile picture inside it, a dot that marks where you are. Used like this, the symbol carries the idea without competing with the full logo.</p></div></div>
+    <div class="szt" style="margin-bottom:20px"><span>Background</span><div class="segc" id="symTh" role="radiogroup" aria-label="Symbol examples background"><i class="thumb" aria-hidden="true"></i><button type="button" role="radio" aria-checked="true" data-th="dark">Dark</button><button type="button" role="radio" aria-checked="false" data-th="light">Light</button></div></div>
     <div class="els" id="els"></div>
   </div>
 </section>
@@ -531,6 +565,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     <div class="sw-grid" id="swCore"></div>
     <div class="subhead"><h3>Supporting and status</h3><span class="muted small">Teal is the second voice: links, success-adjacent info, charts. Status colors are for feedback only.</span></div>
     <div class="sw-grid" id="swSup"></div>
+    <div class="subhead"><h3>Dark-theme shades</h3><span class="muted small">Lighter versions that keep text readable on ink. Full mapping in chapter 15.</span></div>
+    <div class="sw-grid" id="swDark"></div>
     <div class="subhead"><h3>How much of each</h3><span class="muted small">A rough balance for any screen, page or poster.</span></div>
     <div class="ratio" id="ratio"></div>
     <div class="subhead"><h3>Contrast, checked live</h3><span class="muted small">WCAG 2.2: 4.5 for body text, 3 for large text and icons.</span></div>
@@ -607,6 +643,27 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     <div class="ch"><span class="n">14</span><div><span class="eyebrow">Print</span><h2 id="printT">Big ring, clear name.</h2>
       <p class="lede">On posters, the symbol can grow into a super-graphic, cropped or full. The full logo still signs every piece, endorsed by T-Hub where the audience is new to Outpost.</p></div></div>
     <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<!-- 16 tokens -->
+<section id="tokens" aria-labelledby="tokT">
+  <div class="wrap">
+    <div class="ch"><span class="n">15</span><div><span class="eyebrow">Color tokens</span><h2 id="tokT">One name, two themes.</h2>
+      <p class="lede">Kiln was tuned for paper. On ink, several colors lost too much contrast, so dark mode gets its own shades. Design and code use the role names below, and each theme supplies its own value. Every ratio here is calculated live from the values.</p></div></div>
+    <div class="subhead" style="margin-top:0"><h3>Audit</h3><span class="muted small">WCAG 2.2 AA: 4.5 for text, 3 for large text, icons and focus rings.</span></div>
+    <div class="audit" id="audit"></div>
+    <div class="subhead"><h3>How the tokens are layered</h3></div>
+    <div class="layers">
+      <div class="card"><span class="pill">1 · Primitives</span><h4>Raw colors</h4><p class="small muted">Named by what they are: Clay, Ink, Paper, Teal, Stone. Never used directly in a design.</p><code>--clay: #B5502C</code></div>
+      <div class="card"><span class="pill on">2 · Semantic</span><h4>Roles</h4><p class="small muted">Named by what they do: text, background, border, status. One name, a light value and a dark value.</p><code>--color-text-brand</code></div>
+      <div class="card"><span class="pill">3 · Component</span><h4>Parts</h4><p class="small muted">Only where a part needs its own exception. Points to a role, never to a raw color.</p><code>--button-primary-bg</code></div>
+    </div>
+    <div class="subhead"><h3>Semantic tokens</h3><div class="row-c"><span class="small muted">Download</span><button class="btn sm" type="button" id="tkCss">tokens.css</button><button class="btn sm" type="button" id="tkJson">tokens.json</button></div></div>
+    <div style="overflow-x:auto"><table class="tktab" id="tktab"></table></div>
+    <div class="subhead"><h3>Rules that keep it accessible</h3></div>
+    <div class="g2" id="tkRules"></div>
+    <div class="code" id="tkCode" style="margin-top:24px"><button class="btn sm" type="button" id="cpTk">Copy CSS</button></div>
   </div>
 </section>
 
@@ -721,7 +778,7 @@ const A={
   'logo-light':()=>({name:'logo-full-color-on-light',w:660,h:176,png:2640,svg:logo({t:'light'}),bg:'var(--paper)',cap:'Full color, on light',use:'The default. Paper, white and light photos.'}),
   'logo-dark':()=>({name:'logo-full-color-on-dark',w:660,h:176,png:2640,svg:logo({t:'dark'}),bg:'var(--ink)',cap:'Full color, on dark',use:'Ink and dark photos.'}),
   'logo-end-light':()=>({name:'logo-endorsed-on-light',w:660,h:240,png:2640,svg:logo({t:'light',endorse:1,ec:'var(--t2)'}),bg:'var(--surf)',cap:'Endorsed, on light',use:'Launches, partners, events, press.'}),
-  'logo-end-dark':()=>({name:'logo-endorsed-on-dark',w:660,h:240,png:2640,svg:logo({t:'dark',endorse:1,ec:'var(--mistd)'}),bg:'var(--ink2)',cap:'Endorsed, on dark',use:'Launches and event screens on ink.'}),
+  'logo-end-dark':()=>({name:'logo-endorsed-on-dark',w:660,h:240,png:2640,svg:logo({t:'dark',endorse:1,ec:'var(--mistd)'}),bg:'var(--ink)',cap:'Endorsed, on dark',use:'Launches and event screens on ink.'}),
   'logo-ink':()=>({name:'logo-one-color-ink',w:660,h:176,png:2640,svg:logo({t:'mono',c:'var(--ink)'}),bg:'var(--paper)',cap:'One color, ink',use:'Single-color print, stamps, forms.',s2:1}),
   'logo-clay':()=>({name:'logo-one-color-clay',w:660,h:176,png:2640,svg:logo({t:'mono',c:'var(--clay)'}),bg:'var(--surf)',cap:'One color, clay',use:'Merch and one-ink print on light.',s2:1}),
   'logo-white':()=>({name:'logo-one-color-white',w:660,h:176,png:2640,svg:logo({t:'mono',c:'#FFFFFF'}),bg:'var(--clay)',cap:'One color, white',use:'On clay, teal and busy photos.',s2:1}),
@@ -772,22 +829,7 @@ function renderStatic(){
     ['3','Symbol','Only when the space is square and tiny. Pair it with the full logo nearby.',sym({t:'light'}),18]
   ].map(r=>`<div class="card"><div class="well">${r[3]}</div><div><span class="pill${r[0]==='1'?' on':''}">Step ${r[0]}</span><h4 style="margin:12px 0 6px">${r[1]}</h4><p class="small muted">${r[2]}</p></div><div><div class="meter" role="img" aria-label="How often: ${r[4]>60?'most':'rarely'}"><i style="width:${r[4]}%"></i></div><p class="small muted" style="margin-top:8px">${r[4]===100?'Use most of the time':r[4]===70?'Use often':'Use rarely'}</p></div></div>`).join('');
 
-  /* symbol elements */
-  const avatar=(ini,p)=>`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="Profile picture, online"><circle cx="50" cy="82" r="34" style="fill:var(--tealt)"/><text x="50" y="91" text-anchor="middle" font-size="26" style="fill:var(--teal);font-family:var(--display);font-weight:var(--hw)">${ini}</text><path d="${RG}" style="fill:var(--clay)"/><circle cx="71.5" cy="54.5" r="13.5" style="fill:var(--ok);stroke:var(--chip)" stroke-width="5"/></svg>`;
-  const pat=()=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<7;c++){const a=52+((r*7+c)*47)%360,[dx,dy]=pt(a,RD),hot=(r===1&&c===3);s+=`<g transform="translate(${c*112} ${r*112-32})"><path d="${RG}" style="fill:${hot?'var(--clay)':'var(--line)'}"/><circle cx="${hot?71.5:dx}" cy="${hot?54.5:dy}" r="13.5" style="fill:${hot?'var(--ink)':'var(--mistd)'}"/></g>`}return `<svg viewBox="-20 -20 780 440" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${s}</svg>`};
-  const seal=`<svg viewBox="-30 2 160 160" style="height:160px;width:auto" role="img" aria-label="Seal: Outpost founder, cohort 2027"><defs><path id="sealP" d="M50 82m-62 0a62 62 0 1 1 124 0a62 62 0 1 1 -124 0"/></defs><text font-size="12.5" style="fill:var(--ink);font-family:var(--body);font-weight:700;letter-spacing:3.2px"><textPath href="#sealP">OUTPOST FOUNDER · COHORT 2027 · BUILT AND BACKED BY T-HUB ·</textPath></text><path d="${RG}" style="fill:var(--clay)"/><path d="${DT}" style="fill:var(--ink)"/></svg>`;
-  const tabs=`<div class="tabbar" style="width:88%"><span class="on">${ICON.home}Home<i></i></span><span>${ICON.ment}Mentors<i></i></span><span>${ICON.cred}Credits<i></i></span><span>${ICON.me}Me<i></i></span></div>`;
-  const E=[
-    ['Progress','Onboarding steps and profile strength. The arc starts and ends at the dot\'s home.',`<div style="display:flex;gap:16px;align-items:center"><div style="width:92px">${progSvg(.6)}</div><div><b style="font-size:24px;font-family:var(--display)">60%</b><p class="small muted">Profile done</p></div></div>`],
-    ['Presence','A profile picture sits inside the circle; the dot turns green when someone is online.',`<div style="width:110px">${avatar('KV')}</div>`],
-    ['Loading','The dot travels the inner edge and comes home. Under 1.6 s a lap.',`<div style="width:110px" data-loop="orbitS">${asym({t:'light',vb:'0 32 100 100'})}</div>`],
-    ['Where you are','The active tab is marked by the dot, nothing else.',tabs],
-    ['Bullets and markers','A small ring and dot as list markers, map pins and timeline stops.',`<ul style="list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:600">${['Find a mentor','Claim partner credits','Apply for a grant'].map(t=>`<li style="display:flex;gap:10px;align-items:center"><span style="width:20px">${sym({t:'light'})}</span>${t}</li>`).join('')}</ul>`],
-    ['Seal','For certificates, cohort badges and stickers.',seal],
-    ['Super-graphic','Crop the ring big, tone on tone. The dot is optional at this size.',`<div style="position:absolute;inset:0;background:var(--clay)"><div style="position:absolute;width:300px;right:-90px;top:-60px">${ringOnly('var(--clayp)')}</div><div style="position:absolute;left:20px;bottom:18px;width:150px">${logo({t:'mono',c:'#FFFFFF'})}</div></div>`],
-    ['A map of outposts','A pattern of rings for backgrounds and packaging. One ring per screen can be the brand\'s.',`<div style="position:absolute;inset:0">${pat()}</div>`]
-  ];
-  $('#els').innerHTML=E.map((e,i)=>`<div class="el card${i===3?'':''}"><div class="well">${e[2]}</div><h4>${e[0]}</h4><p>${e[1]}</p></div>`).join('');
+  renderEls();
 
   /* construction */
   const G='var(--teal)',lbl=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="11"${a?` text-anchor="${a}"`:''} style="fill:${G};font-family:var(--body);font-weight:600">${t}</text>`;
@@ -841,15 +883,43 @@ function renderStatic(){
     [0,'repeating-linear-gradient(45deg,var(--clayl) 0 12px,var(--paper) 12px 24px)',`<div style="width:100%;max-width:220px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))">${logo({t:'light'})}</div>`,'Add shadows, or place it on busy ground.']];
   $('#dos').innerHTML=D.map(d=>`<figure class="do ${d[0]?'ok':'no'}"><div class="t" style="background:${d[1]}">${d[2]}</div><figcaption class="c">${d[0]?OKI:NOI}<span><b>${d[0]?'Do':'Don\'t'}:</b> ${d[3].charAt(0).toLowerCase()+d[3].slice(1)}</span></figcaption></figure>`).join('');
 
-  renderColor();renderDepth();renderLab();renderPhones();renderSocial();renderPrint();
+  renderColor();renderTokens();renderDepth();renderLab();renderPhones();renderSocial();renderPrint();
+}
+
+
+/* ---------- symbol elements, dark by default ---------- */
+let SYMTH='dark';
+function renderEls(){
+  const dk=SYMTH==='dark',t=dk?'dark':'light';
+  const C=dk?{fg:'var(--paper)',dot:'var(--paper)',track:'var(--lined)',well:'var(--ink3)',pr:'var(--lined)',pd:'#6E625A',seal:'var(--paper)'}
+            :{fg:'var(--ink)',dot:'var(--ink)',track:'var(--line)',well:'var(--chip)',pr:'var(--line)',pd:'var(--mistd)',seal:'var(--ink)'};
+  C.avBg='var(--c-teal-subtle)';C.avTx='var(--c-teal)';
+  const avatar=(ini)=>`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="Profile picture, online"><circle cx="50" cy="82" r="34" style="fill:${C.avBg}"/><text x="50" y="91" text-anchor="middle" font-size="26" style="fill:${C.avTx};font-family:var(--display);font-weight:var(--hw)">${ini}</text><path d="${RG}" style="fill:var(--clay)"/><circle cx="71.5" cy="54.5" r="13.5" style="fill:var(--c-ok);stroke:${C.well}" stroke-width="5"/></svg>`;
+  const pat=()=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<7;c++){const a=52+((r*7+c)*47)%360,[dx,dy]=pt(a,RD),hot=(r===1&&c===3);s+=`<g transform="translate(${c*112} ${r*112-32})"><path d="${RG}" style="fill:${hot?'var(--clay)':C.pr}"/><circle cx="${hot?71.5:dx}" cy="${hot?54.5:dy}" r="13.5" style="fill:${hot?C.dot:C.pd}"/></g>`}return `<svg viewBox="-20 -20 780 440" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${s}</svg>`};
+  const seal=`<svg viewBox="-30 2 160 160" style="height:160px;width:auto" role="img" aria-label="Seal: Outpost founder, cohort 2027"><defs><path id="sealP" d="M50 82m-62 0a62 62 0 1 1 124 0a62 62 0 1 1 -124 0"/></defs><text font-size="12.5" style="fill:${C.seal};font-family:var(--body);font-weight:700;letter-spacing:3.2px"><textPath href="#sealP">OUTPOST FOUNDER · COHORT 2027 · BUILT AND BACKED BY T-HUB ·</textPath></text><path d="${RG}" style="fill:var(--clay)"/><path d="${DT}" style="fill:${C.dot}"/></svg>`;
+  const tabs=`<div class="tabbar" style="width:88%"><span class="on">${ICON.home}Home<i></i></span><span>${ICON.ment}Mentors<i></i></span><span>${ICON.cred}Credits<i></i></span><span>${ICON.me}Me<i></i></span></div>`;
+  const E=[
+    ['Progress','Onboarding steps and profile strength. The arc starts and ends at the dot\'s home.',`<div style="display:flex;gap:16px;align-items:center"><div style="width:92px">${progSvg(.6,{track:C.track,d:C.dot})}</div><div><b style="font-size:24px;font-family:var(--display)">60%</b><p class="small" style="color:var(--c-text-2)">Profile done</p></div></div>`],
+    ['Presence','A profile picture sits inside the circle; the dot turns green when someone is online.',`<div style="width:110px">${avatar('KV')}</div>`],
+    ['Loading','The dot travels the inner edge and comes home. Under 1.6 s a lap.',`<div style="width:110px" data-loop="orbitS">${asym({t,vb:'0 32 100 100'})}</div>`],
+    ['Where you are','The active tab is marked by the dot, nothing else.',tabs],
+    ['Bullets and markers','A small ring and dot as list markers, map pins and timeline stops.',`<ul style="list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:600">${['Find a mentor','Claim partner credits','Apply for a grant'].map(x=>`<li style="display:flex;gap:10px;align-items:center"><span style="width:20px">${sym({t})}</span>${x}</li>`).join('')}</ul>`],
+    ['Seal','For certificates, cohort badges and stickers.',seal],
+    ['Super-graphic','Crop the ring big, tone on tone. The dot is optional at this size.',dk?`<div style="position:absolute;inset:0;background:var(--ink)"><div style="position:absolute;width:300px;right:-90px;top:-60px">${ringOnly('var(--lined)')}</div><div style="position:absolute;left:20px;bottom:18px;width:150px">${logo({t:'dark'})}</div></div>`:`<div style="position:absolute;inset:0;background:var(--clay)"><div style="position:absolute;width:300px;right:-90px;top:-60px">${ringOnly('var(--clayp)')}</div><div style="position:absolute;left:20px;bottom:18px;width:150px">${logo({t:'mono',c:'#FFFFFF'})}</div></div>`],
+    ['A map of outposts','A pattern of rings for backgrounds and packaging. One ring per screen can be the brand\'s.',`<div style="position:absolute;inset:0">${pat()}</div>`]
+  ];
+  const box=$('#els');box.classList.toggle('dk',dk);
+  box.innerHTML=E.map(e=>`<div class="el card"><div class="well">${e[2]}</div><h4>${e[0]}</h4><p>${e[1]}</p></div>`).join('');
+  if(typeof LOOPS!=='undefined'&&LOOPS.READY)$$('#els [data-loop]').forEach(regLoop);
 }
 
 /* ---------- color ---------- */
 const COL={
   core:[['Clay','#B5502C','Primary. The ring, main buttons, key moments.',1,'big'],['Ink','#2A211C','Text, dark surfaces, the dot on light.',1,'big'],['Paper','#F7F2EA','The page. Warm, never pure white.',0,'big'],['Surface','#FFFCF7','Raised cards and controls on paper.',0,'big'],
-        ['Clay pressed','#8C3A1D','Pressed primary, tone-on-tone graphics.'],['Clay light','#D9805E','Clay on ink: text, the progress arc, focus.'],['Ink 2','#3A2E27','Raised surfaces on ink.'],['Chip','#F0E9DF','Sunken tracks, wells and inputs.']],
+        ['Clay pressed','#8C3A1D','Pressed primary, tone-on-tone graphics.'],['Clay light','#E08C6B','Clay for text, focus and arcs on dark. Never on light.'],['Ink 2','#3A2E27','Raised surfaces on ink.'],['Chip','#F0E9DF','Sunken tracks, wells and inputs.']],
   sup:[['Teal','#2E6157','Secondary. Links, info, charts.'],['Line','#E6DDD1','Dividers and borders on paper.'],['Text 2','#4F443C','Secondary text.'],['Text 3','#6E625A','Captions and hints.'],
-       ['Success','#36702F','Saved, approved, online.'],['Warning','#8F5A00','Deadlines and cautions.'],['Error','#A3243B','Errors and destructive actions.'],['Info','#3C5A86','Neutral notices.']]
+       ['Success','#36702F','Saved, approved, online.'],['Warning','#8F5A00','Deadlines and cautions.'],['Error','#A3243B','Errors and destructive actions.'],['Info','#3C5A86','Neutral notices.']],
+  dark:[['Stone','#A89A8E','Tertiary text on dark.'],['Teal, dark','#7FBDAF','Links and info on dark.'],['Success, dark','#7CC26E','Saved, online, on dark.'],['Warning, dark','#E3AC4E','Deadlines on dark.'],['Error, dark','#F28A97','Errors on dark.'],['Info, dark','#94B5E8','Notices on dark.'],['Teal subtle, dark','#1E3833','Avatar and info fills on dark.'],['Border strong, dark','#9A897D','Input outlines on dark.']]
 };
 const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lum=h=>{const c=hexRgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
@@ -858,10 +928,88 @@ function renderColor(){
   const sw=(c)=>{const light=lum(c[1])>.4;return `<div class="sw"><div class="chipc ${c[4]||''}" style="background:${c[1]}"><button type="button" class="cp" data-copy="${c[1]}">Copy ${c[1]}</button></div><div class="inf"><b>${c[0]}</b><code>${c[1]} · RGB ${hexRgb(c[1]).join(' ')}</code><span>${c[2]}</span></div></div>`};
   $('#swCore').innerHTML=COL.core.map(sw).join('');
   $('#swSup').innerHTML=COL.sup.map(sw).join('');
+  $('#swDark').innerHTML=COL.dark.map(sw).join('');
   $('#ratio').innerHTML=[['Paper',50,'#F7F2EA','#4F443C'],['Ink',25,'#2A211C','#F7F2EA'],['Surface',10,'#FFFCF7','#4F443C'],['Clay',10,'#B5502C','#FFFFFF'],['Teal',5,'#2E6157','#FFFFFF']].map(r=>`<i style="flex:${r[1]};background:${r[2]};color:${r[3]}">${r[0]} ${r[1]}%</i>`).join('');
-  const P=[['Ink on paper','#2A211C','#F7F2EA','Body text, headlines'],['Text 2 on paper','#4F443C','#F7F2EA','Secondary text'],['Text 3 on paper','#6E625A','#F7F2EA','Captions'],['Clay on paper','#B5502C','#F7F2EA','Links, large clay text'],['White on clay','#FFFFFF','#B5502C','Primary button label'],['Paper on ink','#F7F2EA','#2A211C','Text on dark'],['Clay light on ink','#D9805E','#2A211C','Accents on dark'],['Clay on ink','#B5502C','#2A211C','The ring on dark'],['Teal on paper','#2E6157','#F7F2EA','Links, info'],['Paper on teal','#F7F2EA','#2E6157','Secondary button label']];
+  const P=[['Ink on paper','#2A211C','#F7F2EA','Body text, headlines'],['Text 2 on paper','#4F443C','#F7F2EA','Secondary text'],['Text 3 on paper','#6E625A','#F7F2EA','Captions'],['Clay on paper','#B5502C','#F7F2EA','Links, large clay text'],['White on clay','#FFFFFF','#B5502C','Primary button label'],['Paper on ink','#F7F2EA','#2A211C','Text on dark'],['Clay light on ink','#E08C6B','#2A211C','Brand text on dark'],['Clay on ink','#B5502C','#2A211C','The ring on dark'],['Teal on paper','#2E6157','#F7F2EA','Links, info'],['Paper on teal','#F7F2EA','#2E6157','Secondary button label']];
   $('#ctab tbody').innerHTML=P.map(p=>{const r=cr(p[1],p[2]);const b=r>=7?'<span class="badge y">AAA</span>':r>=4.5?'<span class="badge y">AA</span>':r>=3?'<span class="badge l">AA large</span>':'<span class="badge n">Graphics only</span>';return `<tr><td><b>${p[0]}</b></td><td><span class="smp" style="background:${p[2]};color:${p[1]}">Outpost Aa</span></td><td style="font-variant-numeric:tabular-nums"><b>${r.toFixed(2)}</b> : 1</td><td>${b}<span class="small muted">${p[3]}</span></td></tr>`}).join('');
 }
+
+
+/* ---------- color tokens: light and dark ---------- */
+const TK=[
+ ['Background'],
+ ['bg-page','The page','#F7F2EA','#2A211C',{bg:'text-primary'}],
+ ['bg-surface','Raised cards and controls','#FFFCF7','#3A2E27',{bg:'text-primary'}],
+ ['bg-sunken','Wells, tracks, inputs','#F0E9DF','#211A16',{bg:'text-primary'}],
+ ['bg-inverse','A dark band on a light page, and the reverse','#2A211C','#F7F2EA',{bg:'text-inverse'}],
+ ['bg-brand','Primary buttons, brand bands','#B5502C','#B5502C',{bg:'text-on-brand'}],
+ ['bg-brand-pressed','Primary button, pressed','#8C3A1D','#8C3A1D',{bg:'text-on-brand'}],
+ ['bg-brand-subtle','Selected chips, brand tints','#F3DDD2','#3D2419',{bg:'text-brand-strong'}],
+ ['bg-teal-subtle','Avatars, info fills','#E3EEEB','#1E3833',{bg:'text-teal'}],
+ ['bg-success-subtle','Success notices','#E4EFE1','#22351F',{bg:'text-success'}],
+ ['bg-warning-subtle','Warning notices','#F7EBD6','#3B2C14',{bg:'text-warning'}],
+ ['bg-error-subtle','Error notices','#F6E3E6','#3D1E23',{bg:'text-error'}],
+ ['bg-info-subtle','Info notices','#E3EAF4','#1F2A3D',{bg:'text-info'}],
+ ['Text'],
+ ['text-primary','Headlines and body','#2A211C','#F7F2EA',{on:['bg-page','bg-surface','bg-sunken'],min:4.5}],
+ ['text-secondary','Supporting text','#4F443C','#C9BDB1',{on:['bg-page','bg-surface','bg-sunken'],min:4.5}],
+ ['text-tertiary','Captions and hints','#6E625A','#A89A8E',{on:['bg-page','bg-surface','bg-sunken'],min:4.5}],
+ ['text-inverse','Text on bg-inverse','#F7F2EA','#2A211C',{on:['bg-inverse'],min:4.5}],
+ ['text-brand','Clay text and links','#B5502C','#E08C6B',{on:['bg-page','bg-surface'],min:4.5}],
+ ['text-brand-strong','Clay text on sunken and subtle fills','#8C3A1D','#E08C6B',{on:['bg-sunken','bg-brand-subtle'],min:4.5}],
+ ['text-on-brand','Labels on clay','#FFFFFF','#FFFFFF',{on:['bg-brand','bg-brand-pressed'],min:4.5}],
+ ['text-teal','Secondary links','#2E6157','#7FBDAF',{on:['bg-page','bg-surface','bg-sunken','bg-teal-subtle'],min:4.5}],
+ ['Status'],
+ ['text-success','Saved, approved, online','#36702F','#7CC26E',{on:['bg-page','bg-surface','bg-sunken','bg-success-subtle'],min:4.5}],
+ ['text-warning','Deadlines, cautions','#8F5A00','#E3AC4E',{on:['bg-page','bg-surface','bg-sunken','bg-warning-subtle'],min:4.5}],
+ ['text-error','Errors, destructive actions','#A3243B','#F28A97',{on:['bg-page','bg-surface','bg-sunken','bg-error-subtle'],min:4.5}],
+ ['text-info','Neutral notices','#3C5A86','#94B5E8',{on:['bg-page','bg-surface','bg-sunken','bg-info-subtle'],min:4.5}],
+ ['Border and focus'],
+ ['border-subtle','Dividers. Decorative only','#E6DDD1','#4A3D35',{deco:1}],
+ ['border-strong','Input and control outlines','#8F8378','#9A897D',{on:['bg-page','bg-surface'],min:3}],
+ ['focus','Focus rings','#B5502C','#E08C6B',{on:['bg-page','bg-surface','bg-sunken'],min:3}],
+ ['Logo'],
+ ['logo-ring','The ring. On dark, only on bg-page or bg-sunken','#B5502C','#B5502C',{on:['bg-page','bg-sunken'],min:3,also:'bg-surface'}],
+ ['logo-mark','Letters and dot','#2A211C','#F7F2EA',{on:['bg-page','bg-surface','bg-sunken'],min:3}]
+];
+const tkVal=(name,th)=>{const r=TK.find(t=>t[0]===name);return r?r[th==='l'?2:3]:null};
+function tkCheck(t,th){const o=t[4]||{};if(o.deco)return null;
+  if(o.bg){const fg=tkVal(o.bg,th),r=cr(fg,t[th==='l'?2:3]);return {r,min:4.5,txt:`${o.bg.replace('text-','')} on it`}}
+  const v=t[th==='l'?2:3];let w=99,at='';(o.on||[]).forEach(b=>{const r=cr(v,tkVal(b,th));if(r<w){w=r;at=b}});return {r:w,min:o.min,txt:`lowest, on ${at.replace('bg-','')}`}}
+const badgeR=(c)=>!c?'<span class="badge l">Decorative</span>':c.r>=c.min?`<span class="badge y">${c.r.toFixed(2)}</span>`:`<span class="badge n">${c.r.toFixed(2)}</span>`;
+function renderTokens(){
+  let h='<thead><tr><th>Token</th><th>Role</th><th>Light</th><th>Dark</th></tr></thead><tbody>';
+  TK.forEach(t=>{if(t.length===1){h+=`<tr class="grp"><td colspan="4">${t[0]}</td></tr>`;return}
+    const cell=th=>{const v=t[th==='l'?2:3],o=t[4]||{},bg=(o.on&&tkVal(o.on[0],th))||(th==='l'?'#F7F2EA':'#2A211C'),c=tkCheck(t,th);
+      const smp=o.bg?`<span class="sm" style="background:${v};color:${tkVal(o.bg,th)}">Aa</span>`:o.deco||t[0].startsWith('border')||t[0]==='focus'||t[0].startsWith('logo')?`<span class="sm" style="background:${bg}"><i style="width:30px;height:${o.deco||t[0].startsWith('border')?'0':'14px'};${o.deco||t[0].startsWith('border')?`border-top:2px solid ${v}`:t[0]==='focus'?`outline:3px solid ${v};outline-offset:2px;border-radius:4px;background:${th==='l'?'#FFFCF7':'#3A2E27'}`:`border-radius:50%;width:22px;height:22px;background:${v}`}"></i></span>`:`<span class="sm" style="background:${bg};color:${v}">Aa</span>`;
+      return `<div class="tkv">${smp}<div class="hx"><code>${v}</code><span>${badgeR(c)}<span class="small muted">${c?c.txt:''}</span></span></div></div>`};
+    h+=`<tr><td><code>--color-${t[0]}</code></td><td class="small">${t[1]}</td><td>${cell('l')}</td><td>${cell('d')}</td></tr>`});
+  $('#tktab').innerHTML=h+'</tbody>';
+  /* audit: before and after */
+  const A0=[
+    ['Status and teal on dark','The light-mode shades fall to about 2:1 on ink.',[['#36702F','#7CC26E'],['#A3243B','#F28A97'],['#2E6157','#7FBDAF']],'#3A2E27'],
+    ['Secondary text on dark','Text 2 and Text 3 nearly disappear on ink.',[['#4F443C','#C9BDB1'],['#6E625A','#A89A8E']],'#3A2E27'],
+    ['Clay text on dark','Clay light sat right on the line on raised dark cards.',[['#D9805E','#E08C6B']],'#3A2E27'],
+    ['Focus ring on light','A clay-light ring was too faint on paper.',[['#D9805E','#B5502C']],'#F7F2EA'],
+    ['Clay text on sunken fills','Clay drops under 4.5 on wells and chips.',[['#B5502C','#8C3A1D']],'#F0E9DF'],
+    ['The ring on raised dark cards','Clay on ink 2 is under 3:1, so the logo sits on page or sunken ink.',[['#B5502C|#3A2E27','#B5502C|#2A211C']],null]];
+  $('#audit').innerHTML=A0.map(a=>`<div class="card"><h4>${a[0]}</h4><p class="small muted">${a[1]}</p>${a[2].map(p=>{const [f0,b0]=p[0].split('|'),[f1,b1]=p[1].split('|');const r0=cr(f0,b0||a[3]),r1=cr(f1,b1||a[3]);return `<div class="ba"><span class="sws"><i style="background:${f0}"></i><i style="background:${f1}"></i></span><s>${r0.toFixed(2)}</s> → <b>${r1.toFixed(2)}</b></div>`}).join('')}</div>`).join('')+
+   `<div class="card" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:16px"><span style="width:28px;flex:none">${OKI}</span><p><b>Everything else passes.</b> All light-mode text colors clear 4.5:1 on paper and surface, and white on clay is 5.06:1 in both themes.</p></div>`;
+  $('#tkRules').innerHTML=[
+    ['Design with roles, not colors','Pick <code>text-secondary</code>, not "Text 2". The theme decides the value, so dark mode needs no extra design work.'],
+    ['Clay text has two strengths','Use <code>text-brand</code> on page and surface. On sunken fills and tints, switch to <code>text-brand-strong</code>.'],
+    ['Status color is never alone','Pair success, warning and error with an icon or a word. Color is the second signal, not the only one.'],
+    ['Keep the logo off raised dark cards','On dark, place the logo on <code>bg-page</code> or <code>bg-sunken</code>. The clay ring needs that contrast.'],
+    ['Light shades stay in light mode','Never use the dark shades on paper, or the light shades on ink. Each is under 2.5:1 on the other theme.'],
+    ['Borders that matter use border-strong','Dividers can be subtle. Input outlines and control edges need 3:1 to be seen.']
+  ].map(r=>`<div class="card"><h4 style="font-size:20px;margin-bottom:8px">${r[0]}</h4><p class="small muted">${r[1]}</p></div>`).join('');
+  ['#tkCss','#tkJson'].forEach(q=>$(q).insertAdjacentHTML('afterbegin',DLI));
+  $('#tkCode').insertAdjacentHTML('beforeend',tkCss().replace(/(--[a-z-]+)/g,'<span class="k">$1</span>'));
+}
+function tkCss(){const rows=th=>TK.filter(t=>t.length>1).map(t=>`  --color-${t[0]}: ${t[th==='l'?2:3]};`).join('\n');
+  return `/* Outpost · Kiln color tokens */\n:root,\n[data-theme="light"] {\n${rows('l')}\n}\n\n[data-theme="dark"] {\n${rows('d')}\n}`}
+function tkJson(){const o={$description:'Outpost Kiln color tokens. Each role has a light and a dark value.',light:{color:{}},dark:{color:{}}};
+  TK.filter(t=>t.length>1).forEach(t=>{o.light.color[t[0]]={$type:'color',$value:t[2],$description:t[1]};o.dark.color[t[0]]={$type:'color',$value:t[3],$description:t[1]}});return JSON.stringify(o,null,2)}
 
 /* ---------- depth ---------- */
 const ICON={
@@ -1116,7 +1264,8 @@ function makeLoop(kind,root){
   return tl;
 }
 const io=new IntersectionObserver(es=>es.forEach(en=>{const l=LOOPS[en.target.dataset.loopId];if(!l)return;l.vis=en.isIntersecting;l.vis&&cur.motion?l.tl.play():l.tl.pause()}),{threshold:.2});
-function initLoops(){
+function regLoop(el){const id='S'+(++UID);el.dataset.loopId=id;const l=LOOPS[id]={tl:makeLoop(el.dataset.loop,el),vis:false};if(!cur.motion)l.tl.seek('done',false);io.observe(el)}
+function initLoops(){LOOPS.READY=1;
   $$('[data-loop]').forEach((el,i)=>{const id='L'+i;el.dataset.loopId=id;LOOPS[id]={tl:makeLoop(el.dataset.loop,el),vis:false};io.observe(el)});
   const cv=$('#cvLogo');cv.dataset.loopId='CV';LOOPS.CV={tl:makeLoop('cover',cv),vis:false};io.observe(cv);
 }
@@ -1124,7 +1273,7 @@ function syncMotion(){
   document.documentElement.classList.toggle('still',!cur.motion);
   $$('.tbar [data-mo]').forEach(b=>b.setAttribute('aria-checked',String((b.dataset.mo==='on')===cur.motion)));
   moveThumbs();
-  Object.values(LOOPS).forEach(l=>{if(cur.motion&&l.vis)l.tl.play();else{l.tl.pause();if(!cur.motion)l.tl.seek('done',false)}});
+  Object.values(LOOPS).forEach(l=>{if(!l||!l.tl)return;if(cur.motion&&l.vis)l.tl.play();else{l.tl.pause();if(!cur.motion)l.tl.seek('done',false)}});
 }
 /* ---------- story ---------- */
 function initStory(){
@@ -1164,8 +1313,12 @@ function initNav(){
 renderStatic();renderBar();renderType();
 $('#safeT').addEventListener('change',e=>document.documentElement.style.setProperty('--safe',e.target.checked?'inline':'none'));
 ['#wW','#wH'].forEach(s=>$(s).addEventListener('input',which));
+$('#symTh').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b||b.dataset.th===SYMTH)return;SYMTH=b.dataset.th;renderEls()});
 $('#wTh').addEventListener('click',e=>{if(e.target.closest('[data-th]'))setTimeout(which,0)});
 $$('[data-wh]').forEach(b=>b.addEventListener('click',()=>{const [w,h]=b.dataset.wh.split(',').map(Number);$('#wW').value=Math.min(900,w);$('#wH').value=Math.min(400,h);which()}));
+$('#cpTk').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(tkCss()):Promise.reject()).then(()=>toast('Token CSS copied.')).catch(()=>toast('Select the code to copy it.'))});
+$('#tkCss').addEventListener('click',()=>save('outpost-color-tokens.css',new Blob([tkCss()],{type:'text/css'})));
+$('#tkJson').addEventListener('click',()=>save('outpost-color-tokens.json',new Blob([tkJson()],{type:'application/json'})));
 $('#cpTok').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(TOK):Promise.reject()).then(()=>toast('Tokens copied.')).catch(()=>toast('Select the code to copy it.'))});
 which();initLoops();initStory();initNav();syncMotion();
 addEventListener('resize',()=>{moveThumbs();which()});
