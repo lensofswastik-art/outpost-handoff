@@ -519,7 +519,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     <div class="facts">
       <div class="card"><b>16</b><p>Stroke width of every letter, in a 660 by 176 grid. The ring's band is 15.9, so the O and the letters read as one pen.</p></div>
       <div class="card"><b>100</b><p>The ring's height, from the x-height line at 32 to the baseline at 132. The O is a letter first, a symbol second.</p></div>
-      <div class="card"><b>52°</b><p>Where the dot sits: on the inner edge, at about one o'clock. Half inside the circle, half on its edge. It never moves in a still logo.</p></div>
+      <div class="card"><b>52°</b><p>Where the dot sits: on the ring at about one o'clock, its edge flush with the outer edge of the circle. It never moves in a still logo.</p></div>
     </div>
   </div>
 </section>
@@ -707,10 +707,10 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 /* ---------- the final logo, verbatim ---------- */
 const WD='M124 40V87C124 96.813 127.898 106.224 134.837 113.163C141.776 120.102 151.187 124 161 124C170.813 124 180.224 120.102 187.163 113.163C194.102 106.224 198 96.813 198 87V40M241 8V96C241 103.426 243.95 110.548 249.201 115.799C254.452 121.05 261.574 124 269 124H271M229 40H267M298.2 40V168M581.36 55C576.8 45 566.54 40 555.14 40C540.32 40 530.06 47 530.06 60C530.06 73 544.88 78 557.42 81.5C572.24 85.5 585.92 90 585.92 104C585.92 118 573.38 124 556.28 124C541.46 124 530.06 118 525.5 108M621.62 8V96C621.62 103.426 624.57 110.548 629.821 115.799C635.072 121.05 642.194 124 649.62 124H651.62M609.62 40H647.62M298.2 82C298.2 93.1391 302.625 103.822 310.502 111.698C318.378 119.575 329.061 124 340.2 124C351.339 124 362.022 119.575 369.898 111.698C377.775 103.822 382.2 93.1391 382.2 82C382.2 70.8609 377.775 60.178 369.898 52.3015C362.022 44.425 351.339 40 340.2 40C329.061 40 318.378 44.425 310.502 52.3015C302.625 60.178 298.2 70.8609 298.2 82ZM414.9 82C414.9 93.1391 419.325 103.822 427.202 111.698C435.078 119.575 445.761 124 456.9 124C468.039 124 478.722 119.575 486.598 111.698C494.475 103.822 498.9 93.1391 498.9 82C498.9 70.8609 494.475 60.178 486.598 52.3015C478.722 44.425 468.039 40 456.9 40C445.761 40 435.078 44.425 427.202 52.3015C419.325 60.178 414.9 70.8609 414.9 82Z';
 const RG='M50 32C77.6142 32 100 54.3858 100 82C100 109.614 77.6142 132 50 132C22.3858 132 0 109.614 0 82C0 54.3858 22.3858 32 50 32ZM50 47.8916C31.1624 47.8916 15.8916 63.1624 15.8916 82C15.8916 100.838 31.1624 116.108 50 116.108C68.8376 116.108 84.1084 100.838 84.1084 82C84.1084 63.1624 68.8376 47.8916 50 47.8916Z';
-const DT='M71.5 68C64.0442 68 58 61.9558 58 54.5C58 47.0442 64.0442 41 71.5 41C78.9558 41 85 47.0442 85 54.5C85 61.9558 78.9558 68 71.5 68Z';
+const DT='M72.47 66.74A13.5 13.5 0 1 1 72.47 39.74A13.5 13.5 0 1 1 72.47 66.74Z';  /* dot touches the ring's outer edge */
 const WS=WD.split(/(?=M)/).map(s=>s.trim());
 const ORDER=[0,1,2,3,7,8,4,5,6];   /* u, t, t-bar, p, p-bowl, o, s, t, t-bar */
-const CX=50,CY=82,RD=34.9,RR=42.05,BAND=15.9;
+const CX=50,CY=82,RD=36.5,RR=42.05,BAND=15.9;
 const pt=(a,r)=>[+(CX+r*Math.cos(a*Math.PI/180)).toFixed(3),+(CY-r*Math.sin(a*Math.PI/180)).toFixed(3)];
 
 let UID=0;
@@ -721,11 +721,11 @@ function th(o){
   else k={w:'var(--ink)',r:'var(--clay)',d:'var(--ink)'};
   return Object.assign(k,o.k||{});
 }
-const gapMask=(id,cx=71.5,cy=54.5)=>`<mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="0" width="720" height="260"><rect x="-20" y="0" width="720" height="260" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="17.5" fill="#000"/></mask>`;
+const gapMask=(id,cx=72.47,cy=53.24)=>`<mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="0" width="720" height="260"><rect x="-20" y="0" width="720" height="260" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="17.5" fill="#000"/></mask>`;
 /* full logo. o.t: light | dark | mono (o.c). o.endorse adds the T-Hub line */
 function logo(o={}){
   const k=th(o),id='gm'+(++UID),H=o.endorse?240:176,sw=o.sw||16;
-  const dot=o.dotAt!=null?pt(o.dotAt,RD):[71.5,54.5];
+  const dot=o.dotAt!=null?pt(o.dotAt,RD):[72.47,53.24];
   const ring=`<path d="${RG}" style="fill:${k.r}"${k.gap?` mask="url(#${id})"`:''}/>`;
   const dotEl=`<circle cx="${dot[0]}" cy="${dot[1]}" r="13.5" style="fill:${k.d}"/>`;
   const sym=o.ringDx?`<g transform="translate(${o.ringDx} 0)">${ring}${dotEl}</g>`:ring+dotEl;
@@ -746,9 +746,9 @@ function prog(p,o={}){
 const progSvg=(p,o={})=>`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="${Math.round(p*100)} percent">${prog(p,o)}</svg>`;
 /* animated builds (stroked ring so it can draw on) */
 function alogo(o={}){const k=th(o);
-  return `<svg class="lg ${o.cls||''}" viewBox="${o.vb||'0 0 660 176'}" overflow="visible" aria-hidden="true"><g style="fill:none;stroke:${k.w}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">${ORDER.map(i=>`<path class="ws" pathLength="1" d="${WS[i]}"/>`).join('')}</g><circle class="rg" pathLength="1" cx="50" cy="82" r="${RR}" transform="rotate(-52 50 82)" style="fill:none;stroke:${k.r}" stroke-width="${BAND}" stroke-linecap="round"/>${o.extra||''}<g class="dg"><circle class="dt" cx="71.5" cy="54.5" r="13.5" style="fill:${k.d}"/></g></svg>`}
+  return `<svg class="lg ${o.cls||''}" viewBox="${o.vb||'0 0 660 176'}" overflow="visible" aria-hidden="true"><g style="fill:none;stroke:${k.w}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">${ORDER.map(i=>`<path class="ws" pathLength="1" d="${WS[i]}"/>`).join('')}</g><circle class="rg" pathLength="1" cx="50" cy="82" r="${RR}" transform="rotate(-52 50 82)" style="fill:none;stroke:${k.r}" stroke-width="${BAND}" stroke-linecap="round"/>${o.extra||''}<g class="dg"><circle class="dt" cx="72.47" cy="53.24" r="13.5" style="fill:${k.d}"/></g></svg>`}
 function asym(o={}){const k=th(o);
-  return `<svg class="sy" viewBox="${o.vb||'-12 20 124 124'}" overflow="visible" aria-hidden="true">${o.track?`<circle cx="50" cy="82" r="${RR}" style="fill:none;stroke:${o.track}" stroke-width="${BAND}"/>`:''}<circle class="rg" pathLength="1" cx="50" cy="82" r="${RR}" transform="rotate(-52 50 82)" style="fill:none;stroke:${k.r}" stroke-width="${BAND}" stroke-linecap="round"/>${o.extra||''}<g class="dg"><circle class="dt" cx="71.5" cy="54.5" r="13.5" style="fill:${k.d}"/></g></svg>`}
+  return `<svg class="sy" viewBox="${o.vb||'-12 20 124 124'}" overflow="visible" aria-hidden="true">${o.track?`<circle cx="50" cy="82" r="${RR}" style="fill:none;stroke:${o.track}" stroke-width="${BAND}"/>`:''}<circle class="rg" pathLength="1" cx="50" cy="82" r="${RR}" transform="rotate(-52 50 82)" style="fill:none;stroke:${k.r}" stroke-width="${BAND}" stroke-linecap="round"/>${o.extra||''}<g class="dg"><circle class="dt" cx="72.47" cy="53.24" r="13.5" style="fill:${k.d}"/></g></svg>`}
 function place(s,x,y,w){const m=s.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/),h=+(w*m[4]/m[3]).toFixed(2);
   return s.replace(/^<svg[^>]*?viewBox/,`<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="visible" viewBox`)}
 const box=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${body}</svg>`;
@@ -806,7 +806,7 @@ function renderStatic(){
   /* idea cards */
   const ic=[
     ['The ring',sym({t:'light',k:{d:'transparent'}}),'T-Hub\'s circle: the community and everything it brings. Mentors, partner credits, grants and other founders.'],
-    ['The dot','<svg viewBox="0 32 100 100" style="height:120px;width:auto"><circle cx="50" cy="82" r="'+RR+'" style="fill:none;stroke:var(--line)" stroke-width="'+BAND+'" stroke-dasharray="3 5"/><circle cx="71.5" cy="54.5" r="13.5" style="fill:var(--ink)"/></svg>','The founder. Small, bright and moving. It sits on the inner edge: inside the circle, still at the frontier.'],
+    ['The dot','<svg viewBox="0 32 100 100" style="height:120px;width:auto"><circle cx="50" cy="82" r="'+RR+'" style="fill:none;stroke:var(--line)" stroke-width="'+BAND+'" stroke-dasharray="3 5"/><circle cx="72.47" cy="53.24" r="13.5" style="fill:var(--ink)"/></svg>','The founder. Small, bright and moving. It sits on the ring, flush with its outer edge: part of the circle, still at the frontier.'],
     ['The O',`<svg viewBox="0 0 220 176" style="height:110px;width:auto"><path d="${RG}" style="fill:var(--clay)"/><path d="${DT}" style="fill:var(--ink)"/><path d="${WS[0]}" style="fill:none;stroke:var(--ink)" stroke-width="16" stroke-linecap="round"/><path d="${WS[1]}" style="fill:none;stroke:var(--ink);opacity:.25" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="${WS[2]}" style="fill:none;stroke:var(--ink);opacity:.25" stroke-width="16" stroke-linecap="round"/></svg>`,'The ring is the first letter, drawn with the same pen as the rest. The symbol is part of the word, which is why the word should travel with it.']];
   $('#ideaCards').innerHTML=ic.map(c=>`<article class="card"><div class="well art">${c[1]}</div><h3>${c[0]}</h3><p class="muted">${c[2]}</p></article>`).join('');
 
@@ -840,13 +840,13 @@ function renderStatic(){
    <path d="${WD}" style="fill:none;stroke:var(--ink)" stroke-width="1" />
    <circle cx="50" cy="82" r="50" style="fill:none;stroke:var(--clay)" stroke-width="1"/>
    <circle cx="50" cy="82" r="34.1" style="fill:none;stroke:var(--clay)" stroke-width="1"/>
-   <circle cx="71.5" cy="54.5" r="13.5" style="fill:none;stroke:var(--ink)" stroke-width="1"/>
-   <line x1="50" y1="82" x2="104" y2="82" style="stroke:${G}" stroke-width="1"/><line x1="50" y1="82" x2="71.5" y2="54.5" style="stroke:${G}" stroke-width="1"/>
+   <circle cx="72.47" cy="53.24" r="13.5" style="fill:none;stroke:var(--ink)" stroke-width="1"/>
+   <line x1="50" y1="82" x2="104" y2="82" style="stroke:${G}" stroke-width="1"/><line x1="50" y1="82" x2="72.47" y2="53.24" style="stroke:${G}" stroke-width="1"/>
    <path d="M72 82A22 22 0 0 0 63.54 64.66" style="fill:none;stroke:${G}" stroke-width="1.2"/>${lbl(76,74,'52°')}
    <circle cx="50" cy="82" r="1.8" style="fill:${G}"/>
    <line x1="-22" x2="-22" y1="32" y2="132" style="stroke:${G}" stroke-width="1"/><line x1="-28" x2="-16" y1="32" y2="32" style="stroke:${G}"/><line x1="-28" x2="-16" y1="132" y2="132" style="stroke:${G}"/>${lbl(-30,86,'100','end')}
    <line x1="116" x2="132" y1="150" y2="150" style="stroke:${G}" stroke-width="1"/><line x1="116" x2="116" y1="144" y2="156" style="stroke:${G}"/><line x1="132" x2="132" y1="144" y2="156" style="stroke:${G}"/>${lbl(124,168,'16','middle')}
-   <line x1="58" x2="85" y1="22" y2="22" style="stroke:${G}" stroke-width="1"/><line x1="58" x2="58" y1="17" y2="27" style="stroke:${G}"/><line x1="85" x2="85" y1="17" y2="27" style="stroke:${G}"/>${lbl(71.5,14,'27','middle')}
+   <line x1="58.97" x2="85.97" y1="22" y2="22" style="stroke:${G}" stroke-width="1"/><line x1="58.97" x2="58.97" y1="17" y2="27" style="stroke:${G}"/><line x1="85.97" x2="85.97" y1="17" y2="27" style="stroke:${G}"/>${lbl(72.47,14,'27','middle')}
    ${lbl(50,200,'Ring: outer 100, band 15.9','middle')}
   </svg>`;
 
@@ -894,14 +894,14 @@ function renderEls(){
   const C=dk?{fg:'var(--paper)',dot:'var(--paper)',track:'var(--lined)',well:'var(--ink3)',pr:'var(--lined)',pd:'#6E625A',seal:'var(--paper)'}
             :{fg:'var(--ink)',dot:'var(--ink)',track:'var(--line)',well:'var(--chip)',pr:'var(--line)',pd:'var(--mistd)',seal:'var(--ink)'};
   C.avBg='var(--c-teal-subtle)';C.avTx='var(--c-teal)';
-  const avatar=(ini)=>`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="Profile picture, online"><circle cx="50" cy="82" r="34" style="fill:${C.avBg}"/><text x="50" y="91" text-anchor="middle" font-size="26" style="fill:${C.avTx};font-family:var(--display);font-weight:var(--hw)">${ini}</text><path d="${RG}" style="fill:var(--clay)"/><circle cx="71.5" cy="54.5" r="13.5" style="fill:var(--c-ok);stroke:${C.well}" stroke-width="5"/></svg>`;
-  const pat=()=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<7;c++){const a=52+((r*7+c)*47)%360,[dx,dy]=pt(a,RD),hot=(r===1&&c===3);s+=`<g transform="translate(${c*112} ${r*112-32})"><path d="${RG}" style="fill:${hot?'var(--clay)':C.pr}"/><circle cx="${hot?71.5:dx}" cy="${hot?54.5:dy}" r="13.5" style="fill:${hot?C.dot:C.pd}"/></g>`}return `<svg viewBox="-20 -20 780 440" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${s}</svg>`};
+  const avatar=(ini)=>`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="Profile picture, online"><circle cx="50" cy="82" r="34" style="fill:${C.avBg}"/><text x="50" y="91" text-anchor="middle" font-size="26" style="fill:${C.avTx};font-family:var(--display);font-weight:var(--hw)">${ini}</text><path d="${RG}" style="fill:var(--clay)"/><circle cx="72.47" cy="53.24" r="13.5" style="fill:var(--c-ok);stroke:${C.well}" stroke-width="5"/></svg>`;
+  const pat=()=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<7;c++){const a=52+((r*7+c)*47)%360,[dx,dy]=pt(a,RD),hot=(r===1&&c===3);s+=`<g transform="translate(${c*112} ${r*112-32})"><path d="${RG}" style="fill:${hot?'var(--clay)':C.pr}"/><circle cx="${hot?72.47:dx}" cy="${hot?53.24:dy}" r="13.5" style="fill:${hot?C.dot:C.pd}"/></g>`}return `<svg viewBox="-20 -20 780 440" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${s}</svg>`};
   const seal=`<svg viewBox="-30 2 160 160" style="height:160px;width:auto" role="img" aria-label="Seal: Outpost founder, cohort 2027"><defs><path id="sealP" d="M50 82m-62 0a62 62 0 1 1 124 0a62 62 0 1 1 -124 0"/></defs><text font-size="12.5" style="fill:${C.seal};font-family:var(--body);font-weight:700;letter-spacing:3.2px"><textPath href="#sealP">OUTPOST FOUNDER · COHORT 2027 · BUILT AND BACKED BY T-HUB ·</textPath></text><path d="${RG}" style="fill:var(--clay)"/><path d="${DT}" style="fill:${C.dot}"/></svg>`;
   const tabs=`<div class="tabbar" style="width:88%"><span class="on">${ICON.home}Home<i></i></span><span>${ICON.ment}Mentors<i></i></span><span>${ICON.cred}Credits<i></i></span><span>${ICON.me}Me<i></i></span></div>`;
   const E=[
     ['Progress','Onboarding steps and profile strength. The arc starts and ends at the dot\'s home.',`<div style="display:flex;gap:16px;align-items:center"><div style="width:92px">${progSvg(.6,{track:C.track,d:C.dot})}</div><div><b style="font-size:24px;font-family:var(--display)">60%</b><p class="small" style="color:var(--c-text-2)">Profile done</p></div></div>`],
     ['Presence','A profile picture sits inside the circle; the dot turns green when someone is online.',`<div style="width:110px">${avatar('KV')}</div>`],
-    ['Loading','The dot travels the inner edge and comes home. Under 1.6 s a lap.',`<div style="width:110px" data-loop="orbitS">${asym({t,vb:'0 32 100 100'})}</div>`],
+    ['Loading','The dot travels around the ring and comes home. Under 1.6 s a lap.',`<div style="width:110px" data-loop="orbitS">${asym({t,vb:'0 32 100 100'})}</div>`],
     ['Where you are','The active tab is marked by the dot, nothing else.',tabs],
     ['Bullets and markers','A small ring and dot as list markers, map pins and timeline stops.',`<ul style="list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:600">${['Find a mentor','Claim partner credits','Apply for a grant'].map(x=>`<li style="display:flex;gap:10px;align-items:center"><span style="width:20px">${sym({t})}</span>${x}</li>`).join('')}</ul>`],
     ['Seal','For certificates, cohort badges and stickers.',seal],
@@ -1042,7 +1042,7 @@ const TOK=`:root {
 .button:active { transform: translateY(1px); box-shadow: var(--press); }`;
 function renderDepth(){
   $('#tokCode').insertAdjacentHTML('beforeend',TOK.replace(/(--[a-z-]+)/g,'<span class="k">$1</span>'));
-  const avatarSm=`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="Kishore Varkey, online"><circle cx="50" cy="82" r="34" style="fill:var(--tealt)"/><text x="50" y="91" text-anchor="middle" font-size="26" style="fill:var(--teal);font-family:var(--display);font-weight:var(--hw)">KV</text><path d="${RG}" style="fill:var(--clay)"/><circle cx="71.5" cy="54.5" r="13.5" style="fill:var(--ok);stroke:var(--surf)" stroke-width="5"/></svg>`;
+  const avatarSm=`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="Kishore Varkey, online"><circle cx="50" cy="82" r="34" style="fill:var(--tealt)"/><text x="50" y="91" text-anchor="middle" font-size="26" style="fill:var(--teal);font-family:var(--display);font-weight:var(--hw)">KV</text><path d="${RG}" style="fill:var(--clay)"/><circle cx="72.47" cy="53.24" r="13.5" style="fill:var(--ok);stroke:var(--surf)" stroke-width="5"/></svg>`;
   $('#comp').innerHTML=`
   <div class="card"><h4>Buttons</h4><div class="row-c"><button class="btn pri" type="button">Book a slot ${ICON.arrow}</button><button class="btn" type="button">Save</button><button class="btn ghost" type="button">Skip</button></div><p class="small muted">Press any of them. Clay is for the one main action on a screen.</p></div>
   <div class="card"><h4>Toggles</h4><label class="swl">Mentor requests <input type="checkbox" class="sw-t" checked></label><label class="swl">Grant reminders <input type="checkbox" class="sw-t"></label><div class="segc" role="radiogroup" aria-label="Show"><i class="thumb" aria-hidden="true"></i><button type="button" role="radio" aria-checked="true">All</button><button type="button" role="radio" aria-checked="false">Saved</button><button type="button" role="radio" aria-checked="false">Applied</button></div></div>
@@ -1056,9 +1056,9 @@ function renderDepth(){
 const LAB=[
   ['write','Write-on','Splash and launches. The ring draws from the dot\'s home, the dot lands, the name writes itself.',()=>alogo({t:'dark'}),['2.6 s','power2.inOut','stagger .09']],
   ['arrive','Arrive','Sign-in success. The dot comes in from outside and settles on the edge.',()=>asym({t:'dark'}),['1.1 s','back.out(1.6)']],
-  ['orbit','Loading','The dot travels the inner edge and comes home.',()=>asym({t:'dark'}),['1.4 s a lap','sine.inOut']],
+  ['orbit','Loading','The dot travels around the ring and comes home.',()=>asym({t:'dark'}),['1.4 s a lap','sine.inOut']],
   ['progress','Progress','Onboarding and uploads. The arc fills, the dot leads it.',()=>asym({t:'dark',track:'var(--lined)'}),['per step 400 ms','power2.inOut']],
-  ['ping','Notify','A new message or match. One calm pulse from the dot.',()=>asym({t:'dark',extra:'<circle class="pg" cx="71.5" cy="54.5" r="13.5" style="fill:none;stroke:var(--clayl)" stroke-width="3" opacity="0"/>'}),['1.2 s','power1.out']],
+  ['ping','Notify','A new message or match. One calm pulse from the dot.',()=>asym({t:'dark',extra:'<circle class="pg" cx="72.47" cy="53.24" r="13.5" style="fill:none;stroke:var(--clayl)" stroke-width="3" opacity="0"/>'}),['1.2 s','power1.out']],
   ['posts','Never on your own','Community moments. Other founders appear around the circle, then the brand dot remains.',()=>asym({t:'dark',extra:[1,2,3,4].map(k=>{const p=pt(52+72*k,RD);return `<circle class="gh" cx="${p[0]}" cy="${p[1]}" r="13.5" style="fill:var(--clayl)" opacity="0"/>`}).join('')}),['2.4 s','stagger .12']]
 ];
 function renderLab(){
@@ -1069,7 +1069,7 @@ function renderLab(){
 /* ---------- product ---------- */
 function renderPhones(){
   const sb=(c)=>`<div class="sb" style="color:${c}"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>`;
-  const avatar=`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="Your profile"><circle cx="50" cy="82" r="34" style="fill:var(--tealt)"/><text x="50" y="92" text-anchor="middle" font-size="28" style="fill:var(--teal);font-family:var(--display);font-weight:var(--hw)">AR</text><path d="${RG}" style="fill:var(--clay)"/><circle cx="71.5" cy="54.5" r="13.5" style="fill:var(--ok);stroke:var(--paper)" stroke-width="5"/></svg>`;
+  const avatar=`<svg class="sy" viewBox="0 32 100 100" role="img" aria-label="Your profile"><circle cx="50" cy="82" r="34" style="fill:var(--tealt)"/><text x="50" y="92" text-anchor="middle" font-size="28" style="fill:var(--teal);font-family:var(--display);font-weight:var(--hw)">AR</text><path d="${RG}" style="fill:var(--clay)"/><circle cx="72.47" cy="53.24" r="13.5" style="fill:var(--ok);stroke:var(--paper)" stroke-width="5"/></svg>`;
   const kv=`<svg class="sy" viewBox="0 32 100 100" aria-hidden="true"><circle cx="50" cy="82" r="34" style="fill:#F3DDD2"/><text x="50" y="92" text-anchor="middle" font-size="28" style="fill:var(--clayp);font-family:var(--display);font-weight:var(--hw)">KV</text><path d="${RG}" style="fill:var(--line)"/></svg>`;
   const p1=`<div class="scr" style="background:var(--ink)">${sb('var(--paper)')}<div style="flex:1;display:grid;place-items:center;padding:0 40px"><div style="width:100%" data-loop="splash">${alogo({t:'dark'})}</div></div><p style="text-align:center;color:var(--mistd);font-size:13px;padding-bottom:40px">Built and backed by T-Hub</p></div>`;
   const p2=`<div class="scr">${sb('var(--ink)')}<div class="pad"><div style="display:flex;align-items:center;gap:14px;margin-top:10px"><div style="width:64px">${progSvg(.5)}</div><div><span class="eyebrow">Step 2 of 4</span><p class="small muted">About your startup</p></div></div><h3 style="font-size:30px">What are you building?</h3><p class="small muted">Pick up to three. We'll match mentors and credits to them.</p><div class="row-c" style="gap:8px">${['Fintech','Agritech','Health','Climate','SaaS','D2C','Edtech'].map((c,i)=>`<button class="chipb" type="button" aria-pressed="${i===1||i===3}">${c}</button>`).join('')}</div><label class="field">Company name<input type="text" value="Kisan Kart"></label><div style="flex:1"></div><button class="btn pri" type="button" style="width:100%;margin-bottom:22px">Continue ${ICON.arrow}</button></div></div>`;
@@ -1242,7 +1242,7 @@ function makeLoop(kind,root){
   }else if(kind==='arrive'){
     tl.set(dt,{attr:{cx:120,cy:18},scale:.6,opacity:0,transformOrigin:'50% 50%'}).set(rg,{attr:{'stroke-dasharray':'none','stroke-dashoffset':0}})
       .to(dt,{opacity:1,duration:.25})
-      .to(dt,{attr:{cx:71.5,cy:54.5},scale:1,duration:1.1,ease:'back.out(1.6)'}).addLabel('done')
+      .to(dt,{attr:{cx:72.47,cy:53.24},scale:1,duration:1.1,ease:'back.out(1.6)'}).addLabel('done')
       .to(rg,{attr:{'stroke-width':17.4},duration:.18,yoyo:true,repeat:1,ease:'sine.inOut'},'-=.35')
       .to({},{duration:1.2}).to(dt,{opacity:0,duration:.3});
   }else if(kind==='orbit'||kind==='orbitS'){
@@ -1291,7 +1291,7 @@ function initStory(){
     show(1,1.7);
     tl.to(dt,{scale:1,duration:.5,ease:'back.out(2)'},1.9);
     show(2,2.9);
-    tl.to(dt,{attr:{cx:71.5,cy:54.5},duration:1.1},3.1)
+    tl.to(dt,{attr:{cx:72.47,cy:53.24},duration:1.1},3.1)
       .to(rg,{attr:{'stroke-width':17.6},duration:.18,yoyo:true,repeat:1},4.05);
     show(3,4.6);
     tl.to(art,{attr:{viewBox:'-30 -24 720 224'},duration:1.3},4.7)
